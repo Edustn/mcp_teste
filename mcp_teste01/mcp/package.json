@@ -1,0 +1,33 @@
+{
+  "name": "github-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server exposing a tool to fetch the latest commits from GitHub",
+  "type": "module",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "tsc -p tsconfig.client.json",
+    "typecheck": "tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.client.json",
+    "start": "node dist/server/index.js",
+    "start:web": "node dist/server/webServer.js",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:web": "tsx watch src/server/webServer.ts",
+    "dev:client": "tsc -p tsconfig.client.json --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.2",
+    "dotenv": "^17.2.3",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.11",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.16.5",
+    "typescript": "^5.5.4"
+  }
+}

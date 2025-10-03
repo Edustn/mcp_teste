@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Commits MCP Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>GitHub Commits (MCP)</h1>
+      <p>Visualize o resultado da ferramenta MCP <code>github.get_latest_commits</code>.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <form id="commit-form">
+          <div class="field">
+            <label for="owner">Owner</label>
+            <input id="owner" name="owner" type="text" placeholder="ex: openai" />
+          </div>
+          <div class="field">
+            <label for="repo">Repositório</label>
+            <input id="repo" name="repo" type="text" placeholder="ex: gpt-4" />
+          </div>
+          <div class="field">
+            <label for="branch">Branch (opcional)</label>
+            <input id="branch" name="branch" type="text" placeholder="ex: main" />
+          </div>
+          <div class="field">
+            <label for="limit">Quantidade de commits</label>
+            <input id="limit" name="limit" type="number" min="1" max="20" value="3" />
+          </div>
+          <button type="submit">Buscar commits</button>
+        </form>
+        <div id="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Resultados</h2>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <template id="commit-template">
+      <article class="commit">
+        <header>
+          <span class="sha"></span>
+          <a class="link" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a>
+        </header>
+        <p class="message"></p>
+        <footer>
+          <span class="author"></span>
+          <span class="date"></span>
+        </footer>
+      </article>
+    </template>
+
+    <script type="module" src="./assets/main.js"></script>
+  </body>
+</html>

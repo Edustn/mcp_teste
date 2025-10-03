@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "rootDir": "frontend",
+    "outDir": "public/assets",
+    "sourceMap": true,
+    "noEmitOnError": true
+  },
+  "include": ["frontend/**/*.ts"]
+}
